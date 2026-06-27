@@ -1,0 +1,138 @@
+body{
+    font-family: 'Segoe UI', sans-serif;
+    background:#f4f6f9;
+    margin:0;
+    padding:30px;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+.titulo{
+    font-size:32px;
+    font-weight:bold;
+    color:#ff6b35;
+    margin-bottom:25px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 4px 20px rgba(0,0,0,.08);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+thead{
+    background:#ff6b35;
+    color:white;
+}
+
+th{
+    padding:15px;
+    text-align:center;
+}
+
+td{
+    padding:12px;
+    text-align:center;
+    border-bottom:1px solid #eee;
+}
+
+tr:hover{
+    background:#fff5f0;
+}
+
+.btn-volver{
+    display:inline-block;
+    margin-bottom:20px;
+    padding:12px 25px;
+    text-decoration:none;
+    background:#ff6b35;
+    color:white;
+    border-radius:10px;
+    font-weight:bold;
+}
+
+.btn-volver:hover{
+    background:#e95a25;
+}
+
+.badge{
+    background:#28a745;
+    color:white;
+    padding:5px 12px;
+    border-radius:20px;
+    font-size:13px;
+}
+.acciones-superiores{
+    display:flex;
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.btn-volver,
+.btn-buscar{
+    text-decoration:none;
+    padding:12px 20px;
+    border-radius:10px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.btn-volver{
+    background:#2c3e50;
+    color:white;
+}
+
+.btn-volver:hover{
+    background:#1a252f;
+}
+
+.btn-buscar{
+    background:#ff9800;
+    color:white;
+}
+
+.btn-buscar:hover{
+    background:#e68900;
+}
+.buscar-container{
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.buscar-card{
+    background:white;
+    width:450px;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,.2);
+    text-align:center;
+}
+
+.btn-volver{
+    display:block;
+    margin-top:20px;
+    text-decoration:none;
+    background:#2c3e50;
+    color:white;
+    padding:12px;
+    border-radius:12px;
+    font-weight:bold;
+    text-align:center;
+    transition:.3s;
+}
+
+.btn-volver:hover{
+    background:#1a252f;
+}

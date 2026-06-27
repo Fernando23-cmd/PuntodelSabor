@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Mis Pedidos</title>
+
+<link rel="stylesheet"
+      th:href="@{/css/lista-pedidos.css}">
+
+</head>
+
+<body>
+
+<h2>Mis Pedidos</h2>
+
+<table border="1">
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+<th>Fecha</th>
+<th>Total</th>
+<th>Estado</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr th:each="p : ${listaPedidos}">
+
+<td th:text="${p.idPedido}">
+</td>
+
+<td th:text="${p.fechaPedido}">
+</td>
+
+<td th:text="${p.totalPedido}">
+</td>
+
+<td th:text="${p.estadoPedido}">
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+<br>
+
+<a th:href="@{/home}">
+Volver al Home
+</a>
+
+</body>
+
+</html>

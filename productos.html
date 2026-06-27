@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Reporte Productos</title>
+
+<link rel="stylesheet" th:href="@{/css/reporte.css}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>📦 Reporte de Productos</h2>
+
+    <button onclick="window.print()">
+        🖨 Imprimir Reporte
+    </button>
+	<a th:href="@{/home}" class="btn-home">
+	🏠 Home
+	</a>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Precio</th>
+                <th>Stock</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="p : ${listaProductos}">
+                <td th:text="${p.id}"></td>
+                <td th:text="${p.nombre}"></td>
+                <td>S/ <span th:text="${p.precio}"></span></td>
+                <td th:text="${p.stock}"></td>
+            </tr>
+        </tbody>
+
+    </table>
+
+</div>
+
+</body>
+</html>

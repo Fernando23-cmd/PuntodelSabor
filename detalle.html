@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+
+<title>Mi Pedido</title>
+
+<link rel="stylesheet"
+      th:href="@{/css/pedido3.css}">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Mi Pedido</h1>
+
+<table class="tabla-pedido">
+
+    <thead>
+        <tr>
+            <th>Producto</th>
+            <th>Cantidad</th>
+            <th>Precio</th>
+            <th>Subtotal</th>
+            <th>Acción</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        <tr th:each="d : ${listaDetalles}">
+
+            <td th:text="${d.producto.nombre}"></td>
+
+            <td th:text="${d.cantidad}"></td>
+
+            <td>
+                S/ <span th:text="${d.precioUnitario}"></span>
+            </td>
+
+            <td>
+                S/ <span th:text="${d.subtotal}"></span>
+            </td>
+
+            <td>
+				<a class="btn-eliminar"
+				   th:href="@{/detallePedido/eliminar/{id}(id=${d.idDetalle})}">
+				   🗑 Eliminar
+				</a>
+            </td>
+
+        </tr>
+
+    </tbody>
+
+</table>
+
+
+
+<div class="total">
+    Total: S/ <span th:text="${total}"></span>
+</div>
+<div class="acciones-pedido">
+
+    <a th:href="@{/restaurantes/cliente}"
+       class="btn-seguir-comprando">
+       🍽 Seguir Comprando
+    </a>
+
+    <form class="form-pago"
+          th:action="@{/pago/registrar}"
+          method="post">
+
+        <input type="hidden" name="idPedido" th:value="${idPedido}">
+        <input type="hidden" name="monto" th:value="${total}">
+
+        <select name="metodo">
+            <option value="EFECTIVO">💵 Efectivo</option>
+            <option value="TARJETA">💳 Tarjeta</option>
+            <option value="YAPE">📱 Yape</option>
+            <option value="PLIN">📲 Plin</option>
+        </select>
+
+        <button type="submit" class="btn-pagar">
+            💳 Pagar Pedido
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

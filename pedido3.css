@@ -1,0 +1,283 @@
+@charset "UTF-8";
+
+/* =========================
+   FONDO GENERAL
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    padding:30px;
+
+    background:linear-gradient(
+        135deg,
+        #0f172a 0%,
+        #1e3a8a 50%,
+        #2563eb 100%
+    );
+}
+
+/* =========================
+   CONTENEDOR
+========================= */
+
+.container{
+    max-width:1200px;
+    margin:auto;
+
+    background:#ffffff;
+    border-radius:25px;
+
+    padding:35px;
+
+    box-shadow:
+    0 15px 40px rgba(0,0,0,.25);
+}
+
+.container h1{
+    text-align:center;
+    color:#1e293b;
+    margin-bottom:30px;
+    font-size:34px;
+}
+
+/* =========================
+   TABLA
+========================= */
+
+.tabla-pedido{
+    width:100%;
+    border-collapse:collapse;
+    overflow:hidden;
+    border-radius:18px;
+    box-shadow:0 8px 25px rgba(0,0,0,.15);
+}
+
+.tabla-pedido thead{
+    background:#1e293b;
+    color:white;
+}
+
+.tabla-pedido th{
+    padding:18px;
+    text-align:center;
+    font-size:16px;
+}
+
+.tabla-pedido td{
+    padding:16px;
+    text-align:center;
+    border-bottom:1px solid #e5e7eb;
+}
+
+.tabla-pedido tbody tr:nth-child(even){
+    background:#f8fafc;
+}
+
+.tabla-pedido tbody tr:hover{
+    background:#dbeafe;
+    transition:.3s;
+}
+
+/* =========================
+   BOTÓN ELIMINAR
+========================= */
+
+.btn-eliminar{
+    background:#ef4444;
+    color:white;
+    text-decoration:none;
+
+    padding:10px 16px;
+
+    border-radius:10px;
+
+    font-weight:bold;
+
+    display:inline-block;
+
+    transition:.3s;
+}
+
+.btn-eliminar:hover{
+    background:#dc2626;
+    transform:scale(1.05);
+}
+
+/* =========================
+   TOTAL
+========================= */
+
+.total{
+    margin-top:30px;
+    margin-bottom:25px;
+
+    text-align:right;
+
+    font-size:30px;
+    font-weight:bold;
+
+    color:#f97316;
+}
+
+/* =========================
+   FORMULARIO DE PAGO
+========================= */
+
+.form-pago{
+    margin-top:20px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+/* =========================
+   SELECT
+========================= */
+
+.form-pago select{
+    padding:14px 18px;
+
+    border:2px solid #cbd5e1;
+    border-radius:12px;
+
+    font-size:16px;
+
+    background:white;
+
+    min-width:220px;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.form-pago select:focus{
+    outline:none;
+    border-color:#2563eb;
+    box-shadow:0 0 10px rgba(37,99,235,.3);
+}
+
+/* =========================
+   BOTÓN PAGAR
+========================= */
+
+.btn-pagar{
+    background:#22c55e;
+    color:white;
+
+    border:none;
+
+    padding:14px 28px;
+
+    border-radius:12px;
+
+    font-size:16px;
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.btn-pagar:hover{
+    background:#16a34a;
+    transform:scale(1.05);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:768px){
+
+    .container{
+        padding:20px;
+    }
+
+    .tabla-pedido{
+        font-size:14px;
+    }
+
+    .tabla-pedido th,
+    .tabla-pedido td{
+        padding:10px;
+    }
+
+    .total{
+        text-align:center;
+        font-size:24px;
+    }
+
+	.form-pago{
+	    margin-top:0;
+	    display:flex;
+	    justify-content:center;
+	    align-items:center;
+	    gap:15px;
+	    flex-wrap:wrap;
+	}
+
+    .form-pago select,
+    .btn-pagar{
+        width:100%;
+    }
+}
+
+.btn-seguir-comprando{
+
+    background:#22c55e;
+    color:white !important;
+
+    border:none;
+
+    padding:14px 28px;
+
+    border-radius:12px;
+
+    font-size:16px;
+    font-weight:bold;
+
+    text-decoration:none;
+
+    cursor:pointer;
+
+    display:inline-flex;
+
+    align-items:center;
+    justify-content:center;
+
+    transition:.3s;
+}
+
+.btn-seguir-comprando:hover{
+
+    background:#16a34a;
+
+    transform:scale(1.05);
+
+    color:white;
+}
+.acciones-pedido{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:20px;
+
+    margin-top:25px;
+
+    flex-wrap:wrap;
+}

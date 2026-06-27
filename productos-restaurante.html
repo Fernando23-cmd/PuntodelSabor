@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<meta charset="UTF-8">
+
+<title>Productos por Restaurante</title>
+
+<link rel="stylesheet"
+th:href="@{/css/consultas.css}">
+
+</head>
+<body>
+
+<div class="container">
+
+
+<a th:href="@{/consulta-productos}"
+           class="btn-buscar">
+            🔍 Nueva búsqueda
+        </a>
+
+<h1 class="titulo">
+🍔 Productos por Restaurante
+</h1>
+
+<div class="card">
+
+<table>
+
+<thead>
+
+<tr>
+<th>ID</th>
+<th>Producto</th>
+<th>Precio</th>
+<th>Stock</th>
+<th>Estado</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr th:each="p : ${listaProductos}">
+
+<td th:text="${p.id}"></td>
+
+<td th:text="${p.nombre}"></td>
+
+<td>
+S/
+<span th:text="${p.precio}"></span>
+</td>
+
+<td th:text="${p.stock}"></td>
+
+<td>
+
+<span class="badge"
+th:if="${p.estado}">
+Activo
+</span>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</body>
+</html>

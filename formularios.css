@@ -1,0 +1,129 @@
+@charset "ISO-8859-1";
+/* —— FORMULARIOS GENERALES —— */
+
+@charset "UTF-8";
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+body {
+    background: #0f0f10 url('../img/brick-bg.jpg') center top repeat;
+    color: #eee;
+    display: flex;
+    justify-content: center;
+    padding: 40px 12px;
+}
+
+/* CONTENEDOR */
+.form-container {
+    width: 95%;
+    max-width: 500px;
+    background: rgba(255,255,255,0.04);
+    padding: 25px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.05);
+    backdrop-filter: blur(4px);
+    box-shadow: 0 8px 26px rgba(0,0,0,0.6);
+    animation: fadeIn .4s ease;
+}
+
+/* ANIMACIÓN */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(10px);}
+    to   {opacity: 1; transform: translateY(0);}
+}
+
+/* TÍTULO */
+.title {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 22px;
+    font-family: 'Pacifico', cursive;
+    color: #ff9a2b;
+}
+
+/* INPUT GROUP */
+.input-group {
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.input-group label {
+    font-weight: bold;
+    color: #ffddbb;
+}
+
+.input-group input {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    outline: none;
+    transition: .2s ease;
+}
+
+.input-group input:focus {
+    border-color: #ff9a2b;
+    box-shadow: 0 0 6px rgba(255,154,43,0.4);
+}
+
+/* CHECKBOX */
+.check-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+    color: #ffd6aa;
+}
+
+.check-label input {
+    width: 18px;
+    height: 18px;
+}
+
+/* BOTÓN GUARDAR */
+.btn-save {
+    width: 100%;
+    background: #ff9a2b;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s ease;
+    margin-top: 10px;
+    color: #111;
+}
+
+.btn-save:hover {
+    background: #ffb65d;
+    box-shadow: 0 6px 20px rgba(255,154,43,0.45);
+}
+
+/* BOTÓN VOLVER */
+.btn-back {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 18px;
+    background: #ffb347;
+    color: #000;
+    font-weight: bold;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: .2s ease;
+    text-align: center;
+}
+
+.btn-back:hover {
+    background: #ff9933;
+    transform: scale(1.05);
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<meta charset="UTF-8">
+
+<title>Comprobantes</title>
+
+<link rel="stylesheet"
+      th:href="@{/css/mantenimientos.css}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🧾 Gestión de Comprobantes</h1>
+
+<table>
+
+<thead>
+
+<tr>
+<th>ID</th>
+<th>Pedido</th>
+<th>Subtotal</th>
+<th>IGV</th>
+<th>Total</th>
+<th>Método</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr th:each="c : ${listaComprobantes}">
+
+<td th:text="${c.idComprobante}"></td>
+
+<td th:text="${c.pedido.idPedido}"></td>
+
+<td th:text="${c.subtotalComprobante}"></td>
+
+<td th:text="${c.igvComprobante}"></td>
+
+<td th:text="${c.totalComprobante}"></td>
+
+<td th:text="${c.metodoPago}"></td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+<br>
+
+<a th:href="@{/home}"
+   class="btn">
+   Volver
+</a>
+
+</div>
+
+</body>
+</html>

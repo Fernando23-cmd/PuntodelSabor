@@ -1,0 +1,132 @@
+@charset "ISO-8859-1";
+/*ESTILO GENERAL*/
+body {
+    background: #0e0f10 url('../img/brick-bg.jpg') repeat;
+    font-family: 'Montserrat', sans-serif;
+    color: #f2f2f2;
+    padding: 40px;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    width: 95%;
+    max-width: 1100px;
+    background: rgba(255,255,255,0.04);
+    padding: 25px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.05);
+    backdrop-filter: blur(4px);
+    box-shadow: 0 8px 26px rgba(0,0,0,0.6);
+    animation: fadeIn .4s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(10px);}
+    to   {opacity: 1; transform: translateY(0);}
+}
+
+.title {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 25px;
+    font-family: 'Pacifico', cursive;
+    color: #ff9a2b;
+}
+
+/*BOTÓN NUEVO*/
+.btn-add {
+    display: inline-block;
+    background: #ff9a2b;
+    padding: 10px 18px;
+    color: #111;
+    font-weight: bold;
+    border-radius: 10px;
+    text-decoration: none;
+    margin-bottom: 15px;
+    transition: .2s ease;
+}
+
+.btn-add:hover {
+    background: #ffb65d;
+    box-shadow: 0 4px 15px rgba(255,154,43,0.4);
+}
+
+/*TABLA*/
+.styled-table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.styled-table thead {
+    background: rgba(255,255,255,0.08);
+}
+
+.styled-table th,
+.styled-table td {
+    padding: 12px 14px;
+    text-align: left;
+}
+
+.styled-table tbody tr {
+    background: rgba(255,255,255,0.03);
+    transition: 0.2s ease;
+}
+
+.styled-table tbody tr:hover {
+    background: rgba(255,255,255,0.07);
+}
+
+/*ESTADOS*/
+.estado-activo {
+    color: #2aff8a;
+    font-weight: bold;
+}
+
+.estado-inactivo {
+    color: #ff5874;
+    font-weight: bold;
+}
+
+/*ACCIONES*/
+.acciones a {
+    margin-right: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn-edit {
+    color: #5daaff;
+}
+
+.btn-edit:hover {
+    color: #8cc8ff;
+}
+
+.btn-delete {
+    color: #ff4c4c;
+}
+
+.btn-delete:hover {
+    color: #ff7575;
+}
+
+/*BOTÓN VOLVER*/
+.btn-home {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 18px;
+    background: #ffb347;
+    color: #000;
+    font-weight: bold;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.btn-home:hover {
+    background: #ff9933;
+    transform: scale(1.05);
+}

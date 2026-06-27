@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<meta charset="UTF-8">
+
+<title>Pedidos por Cliente</title>
+
+<link rel="stylesheet"
+      th:href="@{/css/consultas.css}">
+
+</head>
+<body>
+
+<div class="container">
+
+    
+	<a th:href="@{/consulta-pedidos}"
+	       class="btn-buscar">
+	        🔍 Nueva búsqueda
+	    </a>
+
+    <h1 class="titulo">
+        📋 Pedidos por Cliente
+    </h1>
+
+    <div class="card">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID Pedido</th>
+                    <th>Fecha</th>
+                    <th>Total</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr th:each="p : ${listaPedidos}">
+
+                    <td th:text="${p.idPedido}"></td>
+
+                    <td th:text="${#dates.format(p.fechaPedido,'dd/MM/yyyy HH:mm')}"></td>
+
+                    <td>
+                        S/
+                        <span th:text="${p.totalPedido}"></span>
+                    </td>
+
+                    <td th:text="${p.estadoPedido}"></td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

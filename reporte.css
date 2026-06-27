@@ -1,0 +1,116 @@
+/* ===== RESET ===== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ===== FONDO ===== */
+body{
+    background: linear-gradient(135deg,#ff9a3c,#ff6b35);
+    min-height:100vh;
+    padding:40px;
+}
+
+/* ===== CONTENEDOR ===== */
+.container{
+    max-width:1000px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+
+/* ===== TITULO ===== */
+h2{
+    text-align:center;
+    color:#ff6b35;
+    margin-bottom:20px;
+    font-size:32px;
+}
+
+/* ===== BOTON ===== */
+button{
+    background:#ff6b35;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+button:hover{
+    background:#e85b28;
+    transform:scale(1.05);
+}
+
+/* ===== TABLA ===== */
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+    overflow:hidden;
+    border-radius:12px;
+}
+
+thead{
+    background:#ff6b35;
+    color:white;
+}
+
+th{
+    padding:15px;
+    text-align:center;
+}
+
+td{
+    padding:12px;
+    text-align:center;
+    border-bottom:1px solid #ddd;
+}
+
+/* FILAS */
+tbody tr:nth-child(even){
+    background:#fff4ee;
+}
+
+tbody tr:hover{
+    background:#ffe0d1;
+    transition:.3s;
+}
+
+/* ===== IMPRESION ===== */
+@media print{
+
+    body{
+        background:white;
+        padding:0;
+    }
+
+    button{
+        display:none;
+    }
+
+    .container{
+        box-shadow:none;
+        padding:0;
+    }
+
+}
+.btn-home {
+    display: inline-block;
+    background: linear-gradient(135deg, #ff9a2b, #ffb347);
+    padding: 12px 22px;
+    color: #111;
+    font-weight: bold;
+    border-radius: 14px;
+    text-decoration: none;
+    transition: all .25s ease;
+    box-shadow: 0 6px 18px rgba(255,154,43,0.35);
+}
+

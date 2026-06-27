@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<meta charset="UTF-8">
+
+<title>Buscar Productos</title>
+
+<link rel="stylesheet"
+      th:href="@{/css/buscar-productos.css}">
+
+</head>
+<body>
+
+<div class="container">
+
+    
+
+    <div class="card">
+
+        <h1>
+            🍔 Buscar Productos por Restaurante
+        </h1>
+
+        <p>
+            Ingrese el ID del restaurante para visualizar sus productos.
+        </p>
+
+        <form id="formProducto">
+
+            <input
+                type="number"
+                id="idRestaurante"
+                placeholder="Ingrese ID del Restaurante"
+                required>
+
+            <button type="submit">
+                Buscar Productos
+            </button>
+			<a th:href="@{/home}"
+			       class="btn-volver">
+			        ← Volver al Dashboard
+			    </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+
+document.getElementById("formProducto")
+.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    let id =
+        document.getElementById("idRestaurante").value;
+
+    window.location.href =
+        "/consulta-productos/" + id;
+});
+
+</script>
+
+</body>
+</html>

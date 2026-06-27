@@ -1,0 +1,210 @@
+/* =========================
+   GENERAL
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+
+    background:linear-gradient(
+        135deg,
+        #0f172a,
+        #1e3a8a,
+        #2563eb
+    );
+
+    min-height:100vh;
+
+    padding:40px;
+}
+
+/* =========================
+   CONTENEDOR
+========================= */
+
+.container{
+
+    max-width:1200px;
+
+    margin:auto;
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    box-shadow:
+    0 15px 40px rgba(0,0,0,.25);
+}
+
+.container h1{
+
+    text-align:center;
+
+    margin-bottom:30px;
+
+    color:#1e293b;
+
+    font-size:34px;
+}
+
+/* =========================
+   TABLA
+========================= */
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    overflow:hidden;
+
+    border-radius:15px;
+}
+
+thead{
+
+    background:#1e293b;
+
+    color:white;
+}
+
+th{
+
+    padding:18px;
+
+    font-size:15px;
+}
+
+td{
+
+    padding:15px;
+
+    text-align:center;
+
+    border-bottom:1px solid #e5e7eb;
+}
+
+tbody tr:nth-child(even){
+
+    background:#f8fafc;
+}
+
+tbody tr:hover{
+
+    background:#dbeafe;
+
+    transition:.3s;
+}
+
+/* =========================
+   BOTONES
+========================= */
+
+.btn{
+
+    display:inline-block;
+
+    margin-top:25px;
+
+    padding:12px 24px;
+
+    border-radius:10px;
+
+    text-decoration:none;
+
+    background:#2563eb;
+
+    color:white;
+
+    font-weight:bold;
+
+    transition:.3s;
+}
+
+.btn:hover{
+
+    background:#1d4ed8;
+
+    transform:translateY(-2px);
+}
+
+/* =========================
+   BADGES
+========================= */
+
+.badge-success{
+
+    background:#22c55e;
+
+    color:white;
+
+    padding:8px 12px;
+
+    border-radius:20px;
+
+    font-size:13px;
+
+    font-weight:bold;
+}
+
+.badge-warning{
+
+    background:#f59e0b;
+
+    color:white;
+
+    padding:8px 12px;
+
+    border-radius:20px;
+
+    font-size:13px;
+
+    font-weight:bold;
+}
+
+.badge-danger{
+
+    background:#ef4444;
+
+    color:white;
+
+    padding:8px 12px;
+
+    border-radius:20px;
+
+    font-size:13px;
+
+    font-weight:bold;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:768px){
+
+    .container{
+        padding:20px;
+    }
+
+    table{
+        font-size:13px;
+    }
+
+    th,
+    td{
+        padding:10px;
+    }
+
+    .container h1{
+        font-size:26px;
+    }
+}

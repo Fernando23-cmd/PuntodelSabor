@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Comprobante</title>
+
+<link rel="stylesheet"
+      th:href="@{/css/pedidos.css}">
+
+<style>
+
+@media print{
+
+button{
+display:none;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>
+🧾 Comprobante
+</h1>
+
+<div class="card">
+
+<p>
+
+<strong>Pedido:</strong>
+
+<span th:text="${comprobante.pedido.idPedido}">
+</span>
+
+</p>
+
+<p>
+
+<strong>Fecha:</strong>
+
+<span th:text="${comprobante.fechaEmision}">
+</span>
+
+</p>
+
+<p>
+
+<strong>Método:</strong>
+
+<span th:text="${comprobante.metodoPago}">
+</span>
+
+</p>
+<div class="direccion-box">
+
+    <h3>📍 Dirección de Entrega</h3>
+
+    <p th:text="${comprobante.pedido.direccionEntrega}">
+    </p>
+
+	<a
+	th:href="'https://www.google.com/maps/search/?api=1&query='
+	         + ${comprobante.pedido.latitud}
+	         + ','
+	         + ${comprobante.pedido.longitud}"
+	target="_blank"
+	class="btn-mapa">
+
+	Ver ubicación en Google Maps
+
+	</a>
+
+</div>
+<p>
+	<strong>Cliente:</strong>
+
+	<span th:text="${comprobante.pedido.cliente.nombre}">
+	</span>
+	</p>
+
+	<p>
+	<strong>Estado:</strong>
+
+	<span th:text="${comprobante.pedido.estadoPedido}">
+	</span>
+	</p>
+
+
+</div>
+
+<table class="styled-table">
+
+<tr>
+
+<th>Subtotal</th>
+
+<td>
+
+S/
+
+<span th:text="${comprobante.subtotalComprobante}">
+</span>
+
+</td>
+
+</tr>
+
+<tr>
+
+<th>IGV</th>
+
+<td>
+
+S/
+
+<span th:text="${comprobante.igvComprobante}">
+</span>
+
+</td>
+
+</tr>
+
+<tr>
+	
+<th>Total</th>
+
+<td>
+
+S/
+
+<span th:text="${comprobante.totalComprobante}">
+</span>
+
+</td>
+
+</tr>
+
+</table>
+
+<br>
+
+<button onclick="window.print()">
+🖨 Imprimir
+</button>
+<a th:href="@{/home}" class="btn-home">
+🏠 Home
+</a>
+
+</div>
+
+</body>
+
+</html>

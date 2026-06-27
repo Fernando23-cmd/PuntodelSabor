@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<meta charset="UTF-8">
+
+<title>Buscar Pedidos</title>
+
+<link rel="stylesheet"
+      th:href="@{/css/buscar-productos.css}">
+
+</head>
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>
+            📋 Buscar Pedidos por Cliente
+        </h1>
+
+        <p>
+            Ingrese el ID del cliente para visualizar sus pedidos.
+        </p>
+
+        <form id="formPedido">
+
+            <input
+                type="number"
+                id="idCliente"
+                placeholder="Ingrese ID del Cliente"
+                required>
+
+            <button type="submit">
+                Buscar Pedidos
+            </button>
+
+            <a th:href="@{/home}"
+               class="btn-volver">
+                ← Volver al Dashboard
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+
+document.getElementById("formPedido")
+.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    let id =
+        document.getElementById("idCliente").value;
+
+    window.location.href =
+        "/consulta-pedidos/" + id;
+});
+
+</script>
+
+</body>
+</html>

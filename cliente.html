@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<title>Productos</title>
+
+<link rel="stylesheet" th:href="@{/css/pedidos2.css}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1 class="title">
+        🍔 Productos Disponibles
+    </h1>
+
+    <form th:action="@{/detallePedido/registrar}"
+          method="post">
+
+        <input type="hidden"
+               name="idPedido"
+               th:value="${idPedido}">
+
+        <div class="grid-productos">
+
+            <div class="card-producto"
+                 th:each="p,iter : ${listaProductos}">
+
+				 <img th:src="@{'/img/' + ${p.imagen}}">
+
+                <h3 th:text="${p.nombre}">
+                    Nombre
+                </h3>
+
+                <p class="precio">
+                    S/
+                    <span th:text="${p.precio}">
+                    </span>
+                </p>
+
+                <p class="idpedido">
+                    Pedido #
+                    <span th:text="${idPedido}">
+                    </span>
+                </p>
+
+                <p class="stock">
+                    Stock:
+                    <span th:text="${p.stock}">
+                    </span>
+                </p>
+
+                <div class="cantidad-control">
+
+                    <button type="button"
+                            th:onclick="'cambiar(' + ${iter.index} + ', -1)'">
+                        -
+                    </button>
+
+                    <span th:id="'cantTxt'+${iter.index}">
+                        0
+                    </span>
+
+                    <button type="button"
+                            th:onclick="'cambiar(' + ${iter.index} + ', 1)'">
+                        +
+                    </button>
+
+                </div>
+
+                <input type="hidden"
+                       name="idProducto"
+                       th:value="${p.id}">
+
+                <input type="hidden"
+                       name="precioUnitario"
+                       th:value="${p.precio}">
+
+                <input type="hidden"
+                       name="cantidad"
+                       th:id="'cant'+${iter.index}"
+                       value="0">
+
+            </div>
+
+        </div>
+
+        <button type="submit"
+                class="btn-agregar">
+            🛒 Agregar al Pedido
+        </button>
+
+    </form>
+
+</div>
+
+<script>
+
+function cambiar(idx,delta){
+
+    let input =
+    document.getElementById('cant'+idx);
+
+    let valor =
+    parseInt(input.value)+delta;
+
+    if(valor < 0){
+        valor = 0;
+    }
+
+    input.value = valor;
+
+    document.getElementById(
+        'cantTxt'+idx
+    ).innerHTML = valor;
+}
+
+</script>
+
+</body>
+
+</html>
+

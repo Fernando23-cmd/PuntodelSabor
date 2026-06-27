@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<meta charset="UTF-8">
+
+<title>Crear Pedido</title>
+
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+<script
+src="https://unpkg.com/leaflet/dist/leaflet.js">
+</script>
+
+<style>
+
+body{
+    font-family:Segoe UI;
+    background:#f5f5f5;
+    padding:30px;
+}
+
+.card{
+    max-width:900px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 4px 15px rgba(0,0,0,.1);
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+}
+
+button{
+    background:#ff6b35;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:8px;
+    cursor:pointer;
+    margin-right:10px;
+}
+
+button:hover{
+    background:#e65c22;
+}
+
+#map{
+    height:400px;
+    margin-top:20px;
+    border-radius:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>📍 Dirección de Entrega</h2>
+
+<form th:action="@{/pedido/guardar}"
+      method="post">
+
+    <label>Dirección:</label>
+
+    <input type="text"
+           id="direccion"
+           name="direccionEntrega"
+           placeholder="Ej: Av. Universitaria 1234 Los Olivos"
+           required>
+
+    <button type="button"
+            onclick="buscarDireccion()">
+        Buscar Dirección
+    </button>
+
+    <br><br>
+
+    <input type="hidden"
+           id="latitud"
+           name="latitud">
+
+    <input type="hidden"
+           id="longitud"
+           name="longitud">
+
+    <div id="map"></div>
+
+    <br>
+
+    <button type="submit">
+        Continuar Pedido
+    </button>
+
+</form>
+
+</div>
+
+<script>
+
+var map =
+L.map('map')
+.setView([-12.0464,-77.0428],13);
+
+L.tileLayer(
+'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+{
+    maxZoom:19
+}).addTo(map);
+
+var marker;
+
+/* Buscar dirección escrita */
+function buscarDireccion(){
+
+    let direccion =
+        document.getElementById("direccion").value;
+
+    if(direccion.trim() === ""){
+        alert("Ingrese una dirección");
+        return;
+    }
+
+    fetch(
+        "https://nominatim.openstreetmap.org/search?format=json&q="
+        + encodeURIComponent(direccion)
+    )
+    .then(response => response.json())
+    .then(data => {
+
+        if(data.length === 0){
+            alert("No se encontró la dirección");
+            return;
+        }
+
+        let lat =
+            parseFloat(data[0].lat);
+
+        let lon =
+            parseFloat(data[0].lon);
+
+        map.setView([lat, lon], 17);
+
+        if(marker){
+            map.removeLayer(marker);
+        }
+
+        marker =
+        L.marker([lat, lon])
+        .addTo(map);
+
+        document.getElementById("latitud").value =
+            lat;
+
+        document.getElementById("longitud").value =
+            lon;
+    })
+    .catch(error => {
+        console.error(error);
+        alert("Error al buscar la dirección");
+    });
+}
+
+/* Selección manual en mapa */
+map.on('click', function(e){
+
+    if(marker){
+        map.removeLayer(marker);
+    }
+
+    marker =
+    L.marker(e.latlng)
+    .addTo(map);
+
+    document.getElementById('latitud').value =
+        e.latlng.lat;
+
+    document.getElementById('longitud').value =
+        e.latlng.lng;
+});
+
+</script>
+
+</body>
+</html>

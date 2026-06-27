@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Punto Del Sabor</title>
+
+
+<link rel="stylesheet" th:href="@{/css/home.css}">
+
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+
+<div class="brand">
+    <div class="logo">🍔</div>
+
+    <div class="brand-text">
+        <h1>PuntoDel <span>Sabor</span></h1>
+        <small>Punto Del Sabor</small>
+    </div>
+</div>
+
+<nav class="nav">
+
+    <!-- ADMIN -->
+    <div th:if="${session.usuarioLogeado != null and session.usuarioLogeado.rol == 'ADMIN'}">
+
+        <a th:href="@{/restaurantes}" class="nav-item">
+            🍽 Restaurantes
+        </a>
+
+        <a th:href="@{/productos}" class="nav-item">
+            🍔 Productos
+        </a>
+
+        <a th:href="@{/usuarios}" class="nav-item">
+            👥 Usuarios
+        </a>
+		<a th:href="@{/entregas}" class="nav-item">
+				    🚚 Entregas
+				</a>
+
+				<a th:href="@{/pago/pagos}" class="nav-item">
+				    💳 Pagos
+				</a>
+
+				<a th:href="@{/comprobante/comprobantes}" class="nav-item">
+				    🧾 Comprobantes
+				</a>
+
+        <a th:href="@{/reporte/usuarios}" class="nav-item">
+            📋 Reporte Usuarios
+        </a>
+
+        <a th:href="@{/reporte/productos}" class="nav-item">
+            📦 Reporte Productos
+        </a>
+		<a th:href="@{/consulta-productos}" class="nav-item">
+		    🍔 Consulta Productos
+		</a>
+
+		<a th:href="@{/consulta-pedidos}"
+		   class="nav-item">
+		   📋 Consulta Pedidos
+		</a>
+		
+    </div>
+
+    <!-- CLIENTE -->
+    <div th:if="${session.usuarioLogeado != null and session.usuarioLogeado.rol == 'CLIENTE'}">
+
+        <a th:href="@{/pedido/crear}" class="nav-item">
+            🛒 Realizar Pedido
+        </a>
+
+		<a th:href="@{/pedido/mis-pedidos}" class="nav-item">
+		    📋 Mis Pedidos
+		</a>
+
+    </div>
+
+</nav>
+
+<div class="sidebar-footer">
+
+    <a th:href="@{/login/logout}" class="logout">
+        Cerrar sesión
+    </a>
+
+    <div class="avatar">
+        <img th:src="@{/img/usuario.jpg}" alt="avatar">
+
+        <div class="avatar-name"
+             th:text="${session.usuarioLogeado.nombre}">
+        </div>
+    </div>
+
+</div>
+
+
+</aside>
+
+<!-- MAIN -->
+
+<main class="main">
+
+
+<!-- HEADER -->
+<header class="topbar">
+
+    <div class="top-left">
+
+        <button class="menu-toggle">
+            ☰
+        </button>
+
+        <div class="top-title">
+            Dashboard
+        </div>
+
+    </div>
+
+</header>
+
+<!-- HERO -->
+<section class="hero">
+
+    <div class="hero-left">
+
+        <div class="eyebrow">
+            Nueva receta
+        </div>
+
+        <h2>
+            Tito <span>Burger</span>
+        </h2>
+
+        <p class="lead">
+            Deliciosos pedidos rápidos y seguros.
+            Menú nuevo cada semana.
+        </p>
+
+        <div class="hero-ctas">
+
+            <a th:href="@{/pedido/crear}"
+               class="btn btn-primary">
+                Pedir ahora
+            </a>
+
+            <a th:href="@{/restaurantes/cliente}"
+               class="btn btn-ghost">
+                Ver menú
+            </a>
+
+        </div>
+
+        <div class="hero-stats">
+
+            <div class="stat">
+                <div class="num">4.8</div>
+                <div class="label">Puntuación</div>
+            </div>
+
+            <div class="stat">
+                <div class="num">+120</div>
+                <div class="label">Pedidos hoy</div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="hero-right">
+
+        <img th:src="@{/img/Bacon Cheeseburger.jpg}"
+             alt="Burger">
+
+    </div>
+
+</section>
+<!-- PANEL DE INFORMACIÓN -->
+<section class="section dashboard-info">
+
+	<div class="card dashboard-card">
+
+	    <h3>🌤 Clima en Lima</h3>
+
+	    <div class="clima-info">
+
+	        <div class="clima-icono" id="iconoClima">
+	            ☀️
+	        </div>
+
+	        <div class="clima-datos">
+
+	            <h2 id="temperatura">
+	                --°C
+	            </h2>
+
+	            <p id="estadoClima">
+	                Cargando...
+	            </p>
+
+	        </div>
+
+	    </div>
+
+	    <div class="clima-extra">
+
+	        <div>
+	            💨 <span id="viento">--</span> km/h
+	        </div>
+
+	        <div>
+	            💧 <span id="humedad">--</span> %
+	        </div>
+
+	    </div>
+
+	</div>
+
+	<div class="card dashboard-card">
+
+	    <h3>📅 Fecha Actual</h3>
+
+	    <p id="fechaActual"></p>
+
+	</div>
+
+	<div class="card dashboard-card">
+
+	    <h3>🕒 Hora Actual</h3>
+
+	    <p id="reloj">
+	        00:00:00
+	    </p>
+
+	</div>
+
+</section>
+
+<!-- CATEGORÍAS -->
+<section class="section categories">
+
+    <h3 class="section-title">
+        Categorías Populares
+    </h3>
+
+    <div class="grid categories-grid">
+
+        <div class="card cat">
+            <img th:src="@{/img/Hambúrguer.jpg}">
+            <h4>Burgers</h4>
+        </div>
+
+        <div class="card cat">
+            <img th:src="@{/img/pizza.jpg}">
+            <h4>Pizza</h4>
+        </div>
+
+        <div class="card cat">
+            <img th:src="@{/img/helado.jpg}">
+            <h4>Postres</h4>
+        </div>
+
+        <div class="card cat">
+            <img th:src="@{/img/bebidas.jpg}">
+            <h4>Bebidas</h4>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PRODUCTOS -->
+<section class="section products">
+
+    <h3 class="section-title">
+        Productos Recomendados
+    </h3>
+
+    <div class="grid product-grid">
+
+        <div class="card product-card">
+            <img th:src="@{/img/cheddarbaconcheeseburger.jpg}">
+            <div class="product-info">
+                <h4>Cheese Burger</h4>
+                <p class="price">S/ 24.90</p>
+            </div>
+        </div>
+
+        <div class="card product-card">
+            <img th:src="@{/img/img_6934_48664.jpg}">
+            <div class="product-info">
+                <h4>Pepperoni Pizza</h4>
+                <p class="price">S/ 39.90</p>
+            </div>
+        </div>
+
+        <div class="card product-card">
+            <img th:src="@{/img/shutterstock.jpg}">
+            <div class="product-info">
+                <h4>Milkshake</h4>
+                <p class="price">S/ 14.90</p>
+            </div>
+        </div>
+
+        <div class="card product-card">
+            <img th:src="@{/img/chicken-nuggets-recipe.jpg}">
+            <div class="product-info">
+                <h4>Nuggets</h4>
+                <p class="price">S/ 18.90</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- HORARIOS -->
+<section class="section info-row">
+
+    <div class="card info-card">
+
+        <h4>Horarios</h4>
+
+        <p><strong>Lun - Vie:</strong> 12:00 - 00:00</p>
+        <p><strong>Sáb - Dom:</strong> 12:00 - 02:00</p>
+        <p>Contacto: +51 999999999</p>
+
+    </div>
+
+    <div class="card maps">
+
+        <h4>Sucursales</h4>
+
+        <div class="maps-grid">
+
+            <div class="map-thumb">
+                <img th:src="@{/img/MAPALOSOLIVOS.png}">
+            </div>
+
+            <div class="map-thumb">
+                <img th:src="@{/img/mapaGoogle.jpg}">
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-inner">
+
+        <div class="foot-col">
+
+            <h4>Punto Del Sabor</h4>
+
+            <p>Punto Del Sabor</p>
+
+        </div>
+
+        <div class="foot-col">
+
+            <h4>Accesos</h4>
+
+            <a th:href="@{/restaurantes/cliente}">
+                Menú
+            </a>
+
+        </div>
+
+    </div>
+
+</footer>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<div class="card shadow-lg border-0 mx-auto mt-5" 
+     style="max-width: 550px; border-radius: 20px; overflow: hidden;">
+
+    <div style="background: linear-gradient(135deg, #25D366, #128C7E); height: 8px;"></div>
+
+    <div class="card-body text-center p-5">
+
+        <i class="fab fa-whatsapp"
+           style="font-size: 100px; color: #25D366;"></i>
+
+        <h3 class="mt-3 fw-bold">
+            Atención al Cliente
+        </h3>
+
+        <p class="text-muted mt-3">
+            Tu opinión es importante para nosotros.
+            Si tienes alguna sugerencia, reclamo o comentario,
+            estaremos encantados de escucharte y ayudarte.
+        </p>
+
+<a href="https://wa.me/51916745213?text=Hola,%20me%20comunico%20desde%20El%20Restaurante%20Punto%20Del%20Sabor%20Delivery.%0A%0ADeseo%20registrar:%0A☐%20Una%20consulta%0A☐%20Una%20sugerencia%0A☐%20Un%20reclamo%0A%0ADetalle:%20"           target="_blank"
+           class="btn btn-lg mt-3 px-5 py-3 text-white"
+           style="background:#25D366;
+                  border:none;
+                  border-radius:100px;
+                  font-weight:bold;
+                  transition:0.3s;">
+
+            <i class="fab fa-whatsapp me-2"></i>
+            Contactar por WhatsApp
+        </a>
+
+        <p class="mt-4 text-secondary" style="font-size: 14px;">
+            Responderemos lo más pronto posible.
+        </p>
+
+    </div>
+</div>
+
+</main>
+
+<script>
+
+document.querySelector('.menu-toggle')
+?.addEventListener('click', () => {
+
+    document.querySelector('aside.sidebar')
+    .classList.toggle('collapsed');
+
+    document.querySelector('main.main')
+    .classList.toggle('full');
+
+});
+
+</script>
+<script>
+
+function actualizarReloj() {
+
+    const ahora = new Date();
+
+    const horas = String(ahora.getHours()).padStart(2, '0');
+    const minutos = String(ahora.getMinutes()).padStart(2, '0');
+    const segundos = String(ahora.getSeconds()).padStart(2, '0');
+
+    document.getElementById("reloj").textContent =
+        horas + ":" + minutos + ":" + segundos;
+}
+
+actualizarReloj();
+
+setInterval(actualizarReloj, 1000);
+
+function actualizarFecha() {
+
+    const hoy = new Date();
+
+    const dia = String(hoy.getDate()).padStart(2, '0');
+    const mes = String(hoy.getMonth() + 1).padStart(2, '0');
+    const anio = hoy.getFullYear();
+
+    document.getElementById("fechaActual").textContent =
+        dia + "/" + mes + "/" + anio;
+}
+
+actualizarFecha();
+
+</script>
+
+<script>
+
+fetch(
+"https://api.open-meteo.com/v1/forecast?latitude=-12.0464&longitude=-77.0428&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code"
+)
+
+.then(response => response.json())
+
+.then(data => {
+
+    document.getElementById("temperatura")
+    .innerHTML =
+    data.current.temperature_2m + "°C";
+
+    document.getElementById("viento")
+    .innerHTML =
+    data.current.wind_speed_10m;
+
+    document.getElementById("humedad")
+    .innerHTML =
+    data.current.relative_humidity_2m;
+
+    let codigo =
+    data.current.weather_code;
+
+    let icono = "☀️";
+    let texto = "Despejado";
+
+    if(codigo >= 1 && codigo <= 3){
+        icono = "⛅";
+        texto = "Parcialmente nublado";
+    }
+
+    if(codigo >= 45){
+        icono = "🌫️";
+        texto = "Neblina";
+    }
+
+    if(codigo >= 51){
+        icono = "🌧️";
+        texto = "Lluvia";
+    }
+
+    if(codigo >= 71){
+        icono = "❄️";
+        texto = "Nieve";
+    }
+
+    if(codigo >= 95){
+        icono = "⛈️";
+        texto = "Tormenta";
+    }
+
+    document.getElementById("iconoClima")
+    .innerHTML = icono;
+
+    document.getElementById("estadoClima")
+    .innerHTML = texto;
+
+});
+
+</script>
+</body>
+</html>

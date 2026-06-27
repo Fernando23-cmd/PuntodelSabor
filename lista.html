@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<title>Productos</title>
+
+<link rel="stylesheet" th:href="@{/css/listas.css}">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Productos</h1>
+
+<a th:href="@{/productos/nuevo}"
+class="btn-add">
+➕ Nuevo Producto
+</a>
+
+<table class="styled-table">
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Nombre</th>
+<th>Precio</th>
+<th>Stock</th>
+<th>Estado</th>
+<th>Acciones</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr th:each="p : ${listaProductos}">
+
+<td th:text="${p.id}"></td>
+<td th:text="${p.nombre}"></td>
+<td th:text="${p.precio}"></td>
+<td th:text="${p.stock}"></td>
+
+<td th:text="${p.estado ? 'Activo':'Inactivo'}">
+</td>
+
+<td>
+
+<a class="btn-edit"
+th:href="@{/productos/editar/{id}(id=${p.id})}">
+Editar
+</a>
+
+<a class="btn-delete"
+th:href="@{/productos/eliminar/{id}(id=${p.id})}">
+Eliminar
+</a>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+<a th:href="@{/home}" class="btn-home">
+🏠 Home
+</a>
+
+</div>
+
+</body>
+</html>

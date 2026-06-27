@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Marketplace</title>
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <h2 class="login-title">Bienvenido</h2>
+    <p class="login-subtitle">Inicia sesión para continuar</p>
+
+    <form th:action="@{/login}" method="post" class="login-form">
+
+        <div class="input-group">
+            <label>Correo</label>
+            <input type="text" name="correo" placeholder="Ingresa tu correo">
+        </div>
+
+        <div class="input-group">
+            <label>Contraseña</label>
+            <input type="password" name="password" placeholder="Ingresa tu contraseña">
+        </div>
+
+        <button type="submit" class="btn-login">
+            Ingresar
+        </button>
+
+        <div class="register-link">
+            <a th:href="@{/registro}">
+                Registrarse
+            </a>
+        </div>
+
+        <p class="error-msg" th:text="${mensaje}"></p>
+
+    </form>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Verificar Admin</title>
+</head>
+<body>
+
+<h2>Verificación Administrador</h2>
+
+<p style="color:red"
+   th:if="${mensaje}"
+   th:text="${mensaje}">
+</p>
+
+<form th:action="@{/verificar-admin/validar}" method="post">
+
+    <input type="hidden"
+           name="redirect"
+           th:value="${redirect}">
+
+    <label>Correo</label>
+    <input type="email"
+           name="correo"
+           required>
+
+    <br><br>
+
+    <label>Contraseña</label>
+    <input type="password"
+           name="password"
+           required>
+
+    <br><br>
+
+    <button type="submit">
+        Validar
+    </button>
+
+</form>
+
+<a th:href="@{/home}">
+    Cancelar
+</a>
+
+</body>
+</html>
